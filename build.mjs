@@ -1,0 +1,6 @@
+import { cpSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+rmSync('dist', { recursive: true, force: true });
+execFileSync(process.execPath, ['node_modules/typescript/bin/tsc'], { stdio: 'inherit' });
+for (const file of ['index.html', 'style.css', 'privacy.html']) cpSync('app/' + file, 'dist/' + file);
+writeFileSync('dist/.nojekyll', '');
