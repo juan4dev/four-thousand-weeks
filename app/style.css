@@ -45,7 +45,7 @@ button:disabled { opacity: .58; cursor: default; }
 .row-scale span { grid-row: var(--step); align-self: center; }
 .grid { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: var(--gap); }
 .grid span { aspect-ratio: .90; box-shadow: inset 0 0 0 1px var(--cell-outline); border-radius: clamp(1px, .26vw, 2px); }
-.grid .filled { background: radial-gradient(circle closest-side, var(--ink) 70%, transparent 85%); }
+.grid .filled { box-shadow: none; background: radial-gradient(circle closest-side, var(--ink) 70%, transparent 85%); }
 .preview-grid .filled { background: radial-gradient(circle closest-side, var(--preview) 70%, transparent 85%); }
 .board-actions { margin-top: 1.1rem; }
 .mark-note { font-size: .81rem; color: var(--muted); margin: 0; }
