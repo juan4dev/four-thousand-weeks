@@ -6,16 +6,12 @@
   <meta name="theme-color" content="#f1eee5">
   <meta name="description" content="Un tablero personal para mirar el tiempo que ya ha pasado.">
   <title>Cuatro mil semanas</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2">
   <script type="module" src="./main.js"></script>
 </head>
 <body>
   <main class="sheet">
-    <header>
-      <p class="edition">CUADERNO DE TIEMPO</p>
-      <h1>Cuatro mil<br>semanas<span>.</span></h1>
-      <p class="subtitle">Una casilla por semana.</p>
-    </header>
+    <h1 class="board-heading">Cuatro mil semanas</h1>
 
     <section class="setup" aria-labelledby="setup-title">
       <form id="setup">
@@ -41,10 +37,29 @@
 
     <section class="board-section" aria-labelledby="board-title">
       <div class="board-head">
-        <h2 id="board-title">Tu tablero</h2>
+        <h2 id="board-title" class="sr">Tu tablero</h2>
         <p id="count" aria-live="polite"></p>
       </div>
-      <div id="grid" class="grid" role="img" aria-label="Tablero de 4.000 semanas sin marcar"></div>
+      <div class="board-map">
+        <div class="column-scale" aria-hidden="true">
+          <span style="--step: 10">10</span>
+          <span style="--step: 20">20</span>
+          <span style="--step: 30">30</span>
+          <span style="--step: 40">40</span>
+          <span style="--step: 50">50</span>
+        </div>
+        <div class="row-scale" aria-hidden="true">
+          <span style="--step: 10">10</span>
+          <span style="--step: 20">20</span>
+          <span style="--step: 30">30</span>
+          <span style="--step: 40">40</span>
+          <span style="--step: 50">50</span>
+          <span style="--step: 60">60</span>
+          <span style="--step: 70">70</span>
+          <span style="--step: 80">80</span>
+        </div>
+        <div id="grid" class="grid" role="img" aria-label="Tablero de 4.000 semanas sin marcar"></div>
+      </div>
       <div id="board-actions" class="board-actions" hidden>
         <button id="mark">Marcar una semana</button>
         <button type="button" class="quiet" id="undo" hidden>Deshacer</button>
