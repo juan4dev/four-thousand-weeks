@@ -6,16 +6,15 @@
   <meta name="theme-color" content="#f1eee5">
   <meta name="description" content="Un tablero personal para mirar el tiempo que ya ha pasado.">
   <title>Cuatro mil semanas</title>
-  <link rel="stylesheet" href="./style.css?v=3">
-  <script type="module" src="./main.js"></script>
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script type="module" src="./main.js?v=4"></script>
 </head>
 <body>
   <main class="sheet">
     <h1 class="board-heading">Cuatro mil semanas</h1>
 
-    <section class="setup" aria-labelledby="setup-title">
-      <form id="setup">
-        <h2 id="setup-title">Tu punto de partida</h2>
+    <div class="setup">
+      <form id="setup" aria-label="Configurar tablero">
         <fieldset class="modes">
           <legend class="sr">Cómo empezar</legend>
           <label><input type="radio" name="mode" value="birth" checked> Fecha de nacimiento</label>
@@ -24,20 +23,27 @@
         <div class="formline">
           <label id="birth-wrap" class="field"><span class="sr">Fecha de nacimiento</span><input id="birth" type="date" min="0001-01-01" required></label>
           <label id="age-wrap" class="field" hidden><span class="sr">Edad en años</span><input id="age" type="number" placeholder="Años" inputmode="numeric" min="0" max="130" disabled></label>
-          <button type="submit">Ver tablero</button>
+          <button type="submit">Vista previa</button>
         </div>
       </form>
-      <div id="preview" hidden>
-        <h2 id="preview-title" tabindex="-1">Tu punto de partida</h2>
+      <div id="preview" class="preview-bar" hidden>
         <p id="preview-detail"></p>
-        <div class="buttons"><button id="confirm">Confirmar</button><button class="quiet" id="edit">Cambiar</button></div>
+        <div class="buttons">
+          <button type="button" id="confirm" aria-describedby="preview-detail">Confirmar</button>
+          <button type="button" class="quiet" id="edit">Editar</button>
+        </div>
       </div>
       <p id="notice" role="status" hidden></p>
-    </section>
+    </div>
 
     <section class="board-section" aria-labelledby="board-title">
-      <div class="board-head">
-        <h2 id="board-title" class="sr">Tu tablero</h2>
+      <h2 id="board-title" class="sr" tabindex="-1">Tu tablero</h2>
+      <div id="board-actions" class="board-actions" hidden>
+        <div class="buttons">
+          <button type="button" id="mark">Marcar una semana</button>
+          <span id="mark-note" class="mark-note" hidden></span>
+          <button type="button" class="quiet" id="undo" hidden>Deshacer</button>
+        </div>
         <p id="count" aria-live="polite"></p>
       </div>
       <div class="board-map">
@@ -59,11 +65,6 @@
           <span style="--step: 80">80</span>
         </div>
         <div id="grid" class="grid" role="img" aria-label="Tablero de 4.000 semanas sin marcar"></div>
-      </div>
-      <div id="board-actions" class="board-actions" hidden>
-        <button id="mark">Marcar una semana</button>
-        <button type="button" class="quiet" id="undo" hidden>Deshacer</button>
-        <p id="mark-note" class="mark-note" hidden></p>
       </div>
     </section>
 
