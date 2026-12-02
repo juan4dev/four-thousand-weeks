@@ -3,7 +3,8 @@ const byId = (id) => document.getElementById(id);
 const form = byId('setup');
 const birth = byId('birth');
 const age = byId('age');
-const title = byId('preview-title');
+const confirm = byId('confirm');
+const count = byId('count');
 const preview = byId('preview');
 const grid = byId('grid');
 const actions = byId('board-actions');
@@ -58,7 +59,9 @@ function draw(count, asPreview = false) {
 }
 function report(n) {
     const state = draft ? 'preseleccionadas' : 'marcadas';
-    byId('count').textContent = number(n) + ' / ' + number(TOTAL);
+    const label = number(n) + (n === 1 ? ' semana' : ' semanas');
+    if (count.textContent !== label)
+        count.textContent = label;
     grid.setAttribute('aria-label', number(n) + ' de ' + number(TOTAL) + ' semanas ' + state);
 }
 function updateAction() {
@@ -67,9 +70,10 @@ function updateAction() {
     const eligible = weeksForBasis(board.basis);
     mark.disabled = animating || board.marked >= eligible;
     undo.hidden = !lastMark || animating;
+    mark.hidden = !animating && mark.disabled;
     const note = byId('mark-note');
-    note.hidden = animating || !mark.disabled;
-    note.textContent = board.marked === TOTAL ? 'Tablero completo.' : 'Aún no ha pasado otra semana completa.';
+    note.hidden = !mark.hidden;
+    note.textContent = board.marked === TOTAL ? 'Tablero completo' : 'Sin semanas nuevas';
 }
 function refresh() {
     form.hidden = !!board || !!draft;
@@ -126,23 +130,23 @@ form.addEventListener('submit', event => {
     if (basis.kind === 'birth' ? !validDate(basis.date) || basis.date > now : !validAge(basis.years))
         return;
     draft = { version: 1, basis, marked: weeksForBasis(basis, now) };
-    byId('preview-detail').textContent = (basis.kind === 'age' ? 'Aproximadamente ' : '') + number(draft.marked) + ' semanas en el tablero.';
+    const weeks = draft.marked === 1 ? ' semana' : ' semanas';
+    byId('preview-detail').textContent = number(draft.marked) + weeks + (basis.kind === 'age' ? ' aprox.' : '');
     refresh();
-    title.focus();
+    confirm.focus({ preventScroll: true });
 });
 byId('edit').addEventListener('click', () => {
     draft = null;
     refresh();
     (selectedMode() === 'age' ? age : birth).focus();
 });
-byId('confirm').addEventListener('click', () => {
+confirm.addEventListener('click', () => {
     if (!draft)
         return;
     board = draft;
     draft = null;
     persist(board);
     animateFill(board.marked);
-    byId('board-title').setAttribute('tabindex', '-1');
     byId('board-title').focus({ preventScroll: true });
 });
 mark.addEventListener('click', () => {
@@ -167,7 +171,7 @@ undo.addEventListener('click', () => {
     lastMark = null;
     persist(board);
     refresh();
-    mark.focus({ preventScroll: true });
+    (mark.hidden ? byId('board-title') : mark).focus({ preventScroll: true });
 });
 reset.addEventListener('click', () => { dialog.returnValue = 'cancel'; dialog.showModal(); });
 dialog.addEventListener('close', () => {
