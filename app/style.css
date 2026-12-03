@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
   --desk: #e8e3d8; --paper: #f9f6ec; --text: #252721; --muted: #56584d;
-  --line: #c9c4b5; --cell-outline: #b7ad97; --ink: #404b37; --mark-fill: #51564d; --preview: #70766b;
+  --line: #c9c4b5; --cell-outline: #b7ad97; --ink: #404b37; --mark-fill: #51564d;
   font: 16px/1.5 system-ui, sans-serif;
   background: var(--desk); color: var(--text);
 }
@@ -9,26 +9,25 @@
 [hidden] { display: none !important }
 body { margin: 0 }
 .sheet { max-width: 46rem; margin: clamp(0px, 4vw, 3rem) auto; background: var(--paper); padding: clamp(1.05rem, 5vw, 3.6rem); min-height: 100svh; border: 1px solid var(--line); box-shadow: 0 12px 40px #27231710; }
-.board-heading { margin: 0 0 .85rem; font: 400 clamp(1.35rem, 3.5vw, 2rem)/1.2 Georgia, serif; letter-spacing: -.025em; }
+.board-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem .75rem; margin-bottom: .85rem; }
+.board-heading { margin: 0; font: 400 clamp(1.35rem, 3.5vw, 2rem)/1.2 Georgia, serif; letter-spacing: -.025em; }
 .edition { margin: 0 0 .75rem; color: var(--muted); font: 700 .67rem/1.5 system-ui, sans-serif; letter-spacing: .22em; }
 h1 { margin: 0; font: 400 clamp(2.7rem, 10vw, 5.9rem)/.93 Georgia, serif; letter-spacing: -.075em; }
 h1 span { color: var(--ink); }
 h2 { font: 500 1.28rem/1.25 Georgia, serif; margin: 0; }
 .setup { padding: 0 0 .85rem; }
-.setup:has(form[hidden]):has(#preview[hidden]):has(#notice[hidden]) { display: none; }
+.setup:has(form[hidden]):has(#notice[hidden]) { display: none; }
 .modes { margin: 0 0 .35rem; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: .1rem .85rem; }
 .modes label { display: flex; align-items: center; gap: .3rem; min-height: 2.5rem; font-size: .83rem; cursor: pointer; }
 input[type=radio] { accent-color: var(--ink); margin: 0; }
-.formline, .buttons, .board-actions, .preview-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .55rem; }
+.formline, .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .55rem; }
 .field { min-width: 0; flex: 1 1 8rem; }
 .field input { width: 100%; min-width: 0; padding: .55rem .65rem; border: 1px solid var(--line); background: #fffcf4; min-height: 2.75rem; border-radius: .2rem; color: var(--text); font: inherit; }
 button { min-height: 2.75rem; padding: .5rem .85rem; border: 1px solid var(--ink); border-radius: .2rem; background: var(--ink); color: #fffdf6; font: 600 .85rem system-ui, sans-serif; cursor: pointer; }
 button.quiet { color: var(--muted); border-color: transparent; background: none; }
-button:disabled { opacity: .58; cursor: default; }
 :focus-visible { outline: 2px solid #576d43; outline-offset: 3px; }
 .board-section { padding-top: .15rem; }
-#count, #preview-detail { font: .81rem/1.4 ui-monospace, monospace; color: var(--muted); margin: 0; white-space: nowrap; }
-.preview-bar { justify-content: space-between; }
+#count { font: .81rem/1.4 ui-monospace, monospace; color: var(--muted); margin: 0; white-space: nowrap; }
 .board-map {
   --columns: 50; --rows: 80; --gap: clamp(1px, .34vw, 2.5px);
   --band-space: clamp(2px, .55vw, 4px);
@@ -66,11 +65,7 @@ button:disabled { opacity: .58; cursor: default; }
   mask: var(--pencil-strokes) center / 100% 100% no-repeat;
   transform: rotate(var(--pencil-tilt));
 }
-.preview-grid .filled { --pencil-ink: var(--preview); }
-.board-actions { justify-content: space-between; margin-bottom: .65rem; min-height: 2.75rem; }
-.mark-note { font-size: .81rem; color: var(--muted); margin: 0; }
-footer { margin-top: 1.35rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
-footer a { padding-block: .65rem; }
+footer { margin-top: 1.35rem; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; align-items: center; }
 a { color: var(--ink); font-size: .85rem; text-underline-offset: .2em; }
 #notice { color: var(--muted); font-size: .88rem; margin-bottom: 0; }
 dialog { background: var(--paper); color: var(--text); border: 1px solid var(--line); border-radius: .2rem; max-width: min(25rem, 92vw); padding: 1.35rem; }

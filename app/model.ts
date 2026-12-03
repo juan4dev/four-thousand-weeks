@@ -24,9 +24,6 @@ export function weeksForBasis(basis: Basis, today = localDate()): number {
     : Math.round(basis.years * 365.2425) + Math.max(0, day(today) - day(basis.on));
   return Number.isFinite(ageDays) ? Math.min(TOTAL, Math.max(0, Math.floor(ageDays / 7))) : 0;
 }
-export function nextBoard(board: Board, today = localDate()): Board {
-  return board.marked < weeksForBasis(board.basis, today) ? { ...board, marked: board.marked + 1 } : board;
-}
 export function parseBoard(raw: string | null): Board | null {
   if (!raw) return null;
   try {
