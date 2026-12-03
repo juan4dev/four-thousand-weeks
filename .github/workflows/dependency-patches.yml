@@ -1,0 +1,40 @@
+name: Merge verified npm patches
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dependency-patches.yml'
+      - '.github/dependabot.yml'
+      - 'scripts/merge-dependency-patch.mjs'
+  schedule:
+    - cron: '17 10 * * 3'
+      timezone: Europe/Madrid
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Merge an eligible patch (off = preview)
+        type: boolean
+        default: false
+
+permissions: {}
+concurrency: dependency-patches
+
+jobs:
+  maintain:
+    if: github.repository == 'juan4dev/four-thousand-weeks' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check Dependabot pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPLY: ${{ github.event_name == 'schedule' || inputs.apply }}
+        run: node scripts/merge-dependency-patch.mjs

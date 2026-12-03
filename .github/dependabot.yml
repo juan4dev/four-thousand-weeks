@@ -4,13 +4,21 @@ updates:
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: '09:00'
+      timezone: Europe/Madrid
     groups:
-      npm-minor-patch:
-        update-types: [minor, patch]
+      npm-patches:
+        update-types: [patch]
+      npm-minors:
+        update-types: [minor]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: '09:15'
+      timezone: Europe/Madrid
     groups:
       actions-minor-patch:
         update-types: [minor, patch]

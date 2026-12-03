@@ -24,3 +24,7 @@ Para compilar sin ejecutar las pruebas: `npm run build`.
 ## Publicación y mantenimiento
 
 Los pull requests ejecutan las pruebas y compilan la aplicación. La rama `main` publica el resultado probado si GitHub Pages tiene seleccionado **Settings → Pages → Source → GitHub Actions**. El repositorio conserva el historial del prototipo anterior. Dependabot abre propuestas semanales agrupadas para npm y GitHub Actions. Las actualizaciones se verifican antes de integrar; las mayores requieren revisión.
+
+Dependabot revisa npm los lunes a las 09:00 y GitHub Actions a las 09:15 (hora peninsular). Los miércoles a las 10:17, **Merge verified npm patches** integra como máximo un parche de TypeScript de Dependabot, solo si modifica los archivos npm esperados, pasó las pruebas y parte del último commit de `main`. No fuerza la rama ni ejecuta código de la propuesta con permisos de escritura. Después solicita el despliegue de Pages. Los cambios menores, mayores y las actualizaciones de GitHub Actions se revisan a mano.
+
+Para consultar qué se integraría sin modificar el repositorio, ejecuta el workflow manualmente con **apply** desmarcado. Si se protege `main`, el workflow no integra cambios: quedan sujetos a las reglas de la rama.
