@@ -49,7 +49,12 @@ button:disabled { opacity: .58; cursor: default; }
 .grid span { aspect-ratio: .90; box-shadow: inset 0 0 0 1px var(--cell-outline); border-radius: clamp(1px, .26vw, 2px); }
 .grid span:nth-child(500n + 1):not(:nth-child(-n + 50)) { margin-block-start: var(--band-space); }
 .grid span { align-self: end; }
-.grid .filled { box-shadow: none; background: var(--mark-fill); }
+.grid .filled {
+  box-shadow: none;
+  background: var(--mark-fill);
+  /* Gently curved edges break the straight channels between filled cells. */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M4 4Q27 11 50 4T96 4Q89 27 96 50T96 96Q73 89 50 96T4 96Q11 73 4 50T4 4Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
 .preview-grid .filled { background: var(--preview); }
 .board-actions { justify-content: space-between; margin-bottom: .65rem; min-height: 2.75rem; }
 .mark-note { font-size: .81rem; color: var(--muted); margin: 0; }
