@@ -55,14 +55,14 @@ button:disabled { opacity: .58; cursor: default; }
   overflow: hidden;
   box-shadow: none;
   background: var(--pencil-ink);
-  background: color-mix(in srgb, var(--pencil-ink) 66%, var(--paper));
+  background: color-mix(in srgb, var(--pencil-ink) 42%, var(--paper));
 }
 .grid .filled::after {
   content: "";
   position: absolute;
   inset: 0;
   background: var(--pencil-ink);
-  opacity: .48;
+  opacity: .78;
   mask: var(--pencil-strokes) center / 100% 100% no-repeat;
   transform: rotate(var(--pencil-tilt));
 }
