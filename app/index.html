@@ -6,12 +6,15 @@
   <meta name="theme-color" content="#f1eee5">
   <meta name="description" content="Un tablero personal para mirar el tiempo que ya ha pasado.">
   <title>Cuatro mil semanas</title>
-  <link rel="stylesheet" href="./style.css?v=9">
-  <script type="module" src="./main.js?v=7"></script>
+  <link rel="stylesheet" href="./style.css?v=10">
+  <script type="module" src="./main.js?v=10"></script>
 </head>
 <body>
   <main class="sheet">
-    <h1 class="board-heading">Cuatro mil semanas</h1>
+    <header class="board-header">
+      <h1 class="board-heading">Cuatro mil semanas</h1>
+      <p id="count" aria-live="polite" hidden></p>
+    </header>
 
     <div class="setup">
       <form id="setup" aria-label="Configurar tablero">
@@ -23,29 +26,14 @@
         <div class="formline">
           <label id="birth-wrap" class="field"><span class="sr">Fecha de nacimiento</span><input id="birth" type="date" min="0001-01-01" required></label>
           <label id="age-wrap" class="field" hidden><span class="sr">Edad en años</span><input id="age" type="number" placeholder="Años" inputmode="numeric" min="0" max="130" disabled></label>
-          <button type="submit">Vista previa</button>
+          <button type="submit">Ver tablero</button>
         </div>
       </form>
-      <div id="preview" class="preview-bar" hidden>
-        <p id="preview-detail"></p>
-        <div class="buttons">
-          <button type="button" id="confirm" aria-describedby="preview-detail">Confirmar</button>
-          <button type="button" class="quiet" id="edit">Editar</button>
-        </div>
-      </div>
       <p id="notice" role="status" hidden></p>
     </div>
 
     <section class="board-section" aria-labelledby="board-title">
       <h2 id="board-title" class="sr" tabindex="-1">Tu tablero</h2>
-      <div id="board-actions" class="board-actions" hidden>
-        <div class="buttons">
-          <button type="button" id="mark">Marcar una semana</button>
-          <span id="mark-note" class="mark-note" hidden></span>
-          <button type="button" class="quiet" id="undo" hidden>Deshacer</button>
-        </div>
-        <p id="count" aria-live="polite"></p>
-      </div>
       <div class="board-map">
         <div class="column-scale" aria-hidden="true">
           <span style="--step: 10">10</span>
@@ -64,20 +52,20 @@
           <span style="--step: 70">70</span>
           <span style="--step: 80">80</span>
         </div>
-        <div id="grid" class="grid" role="img" aria-label="Tablero de 4.000 semanas sin marcar"></div>
+        <div id="grid" class="grid" role="img" aria-label="Tablero de 4.000 semanas"></div>
       </div>
     </section>
 
-    <footer>
-      <button id="reset" class="quiet" hidden>Borrar tablero</button>
+    <footer id="board-footer" hidden>
+      <button id="reset" class="quiet" type="button">Reiniciar</button>
     </footer>
   </main>
 
-  <dialog id="reset-dialog">
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
     <form method="dialog">
-      <h2>¿Borrar tablero?</h2>
-      <p>Se quitarán los datos y las marcas de este navegador.</p>
-      <div class="buttons"><button value="cancel" class="quiet" autofocus>Cancelar</button><button value="reset">Borrar</button></div>
+      <h2 id="reset-title">¿Reiniciar el tablero?</h2>
+      <p>Se borrará la fecha o edad guardada en este navegador.</p>
+      <div class="buttons"><button value="cancel" class="quiet" autofocus>Cancelar</button><button value="reset">Reiniciar</button></div>
     </form>
   </dialog>
   <noscript>Activa JavaScript para usar el tablero.</noscript>
