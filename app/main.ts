@@ -1,4 +1,5 @@
 import { TOTAL, STORE_KEY, localDate, validDate, validAge, weeksForBasis, nextBoard, parseBoard, fillDuration, type Basis, type Board } from './model.js';
+import { pencilSignature } from './pencil.js';
 
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const form = byId<HTMLFormElement>('setup');
@@ -45,7 +46,17 @@ function persist(value: Board | null) {
   } catch { inform('No se pudo guardar el cambio en este navegador.'); }
 }
 function draw(count: number, asPreview = false) {
-  while (drawn < count) cells[drawn++]?.classList.add('filled');
+  while (drawn < count) {
+    const cell = cells[drawn];
+    if (!cell) break;
+    if (!cell.style.getPropertyValue('--pencil-strokes')) {
+      const signature = pencilSignature(drawn);
+      cell.style.setProperty('--pencil-strokes', signature.mask);
+      cell.style.setProperty('--pencil-tilt', signature.tilt + 'deg');
+    }
+    cell.classList.add('filled');
+    drawn++;
+  }
   while (drawn > count) cells[--drawn]?.classList.remove('filled');
   grid.classList.toggle('preview-grid', asPreview);
 }
