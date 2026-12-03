@@ -49,16 +49,24 @@ button:disabled { opacity: .58; cursor: default; }
 .grid span { aspect-ratio: .90; box-shadow: inset 0 0 0 1px var(--cell-outline); border-radius: clamp(1px, .26vw, 2px); }
 .grid span:nth-child(500n + 1):not(:nth-child(-n + 50)) { margin-block-start: var(--band-space); }
 .grid span { align-self: end; }
-.grid .filled { position: relative; box-shadow: none; }
+.grid .filled {
+  --pencil-ink: var(--mark-fill);
+  position: relative;
+  overflow: hidden;
+  box-shadow: none;
+  background: var(--pencil-ink);
+  background: color-mix(in srgb, var(--pencil-ink) 66%, var(--paper));
+}
 .grid .filled::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--mark-fill);
+  background: var(--pencil-ink);
+  opacity: .48;
   mask: var(--pencil-strokes) center / 100% 100% no-repeat;
   transform: rotate(var(--pencil-tilt));
 }
-.preview-grid .filled::after { background: var(--preview); }
+.preview-grid .filled { --pencil-ink: var(--preview); }
 .board-actions { justify-content: space-between; margin-bottom: .65rem; min-height: 2.75rem; }
 .mark-note { font-size: .81rem; color: var(--muted); margin: 0; }
 footer { margin-top: 1.35rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
