@@ -5,12 +5,10 @@ const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) 
 const form = byId<HTMLFormElement>('setup');
 const birth = byId<HTMLInputElement>('birth');
 const age = byId<HTMLInputElement>('age');
-const count = byId('count');
+const summary = byId('board-summary');
 const countValue = byId('count-value');
 const grid = byId('grid');
-const footer = byId('board-footer');
 const reset = byId<HTMLButtonElement>('reset');
-const dialog = byId<HTMLDialogElement>('reset-dialog');
 const notice = byId('notice');
 const format = new Intl.NumberFormat('en-US');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -60,8 +58,7 @@ function report(n: number) {
 }
 function refresh() {
   form.hidden = !!board;
-  count.hidden = !board;
-  footer.hidden = !board;
+  summary.hidden = !board;
   birth.max = localDate();
   const shown = board ? weeksForBasis(board.basis) : 0;
   if (!animating) draw(shown);
@@ -105,9 +102,7 @@ form.addEventListener('submit', event => {
   animateFill(weeks);
   byId('board-title').focus({ preventScroll: true });
 });
-reset.addEventListener('click', () => { dialog.returnValue = 'cancel'; dialog.showModal(); });
-dialog.addEventListener('close', () => {
-  if (dialog.returnValue !== 'reset') return;
+reset.addEventListener('click', () => {
   cancelAnimationFrame(animationId);
   animating = false; board = null;
   persist(null); form.reset();
