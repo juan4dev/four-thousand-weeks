@@ -17,11 +17,9 @@ h1 span { color: var(--ink); }
 h2 { font: 500 1.28rem/1.25 Georgia, serif; margin: 0; }
 .setup { padding: 0 0 .85rem; }
 .setup:has(form[hidden]):has(#notice[hidden]) { display: none; }
-.modes { margin: 0 0 .35rem; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: .1rem .85rem; }
-.modes label { display: flex; align-items: center; gap: .3rem; min-height: 2.5rem; font-size: .83rem; cursor: pointer; }
-input[type=radio] { accent-color: var(--ink); margin: 0; }
-.formline { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .55rem; }
-.field { min-width: 0; flex: 1 1 8rem; }
+.formline { display: flex; flex-wrap: wrap; align-items: end; gap: .35rem .55rem; }
+.field { display: grid; gap: .3rem; min-width: 0; flex: 1 1 8rem; color: var(--muted); }
+.field span { font-size: .83rem; }
 .field input { width: 100%; min-width: 0; padding: .55rem .65rem; border: 1px solid var(--line); background: #fffcf4; min-height: 2.75rem; border-radius: .2rem; color: var(--text); font: inherit; }
 button { min-height: 2.75rem; padding: .5rem .85rem; border: 1px solid var(--ink); border-radius: .2rem; background: var(--ink); color: #fffdf6; font: 600 .85rem system-ui, sans-serif; cursor: pointer; }
 :focus-visible { outline: 2px solid #576d43; outline-offset: 3px; }
