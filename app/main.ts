@@ -6,20 +6,20 @@ const form = byId<HTMLFormElement>('setup');
 const birth = byId<HTMLInputElement>('birth');
 const age = byId<HTMLInputElement>('age');
 const count = byId('count');
+const countValue = byId('count-value');
 const grid = byId('grid');
 const footer = byId('board-footer');
 const reset = byId<HTMLButtonElement>('reset');
 const dialog = byId<HTMLDialogElement>('reset-dialog');
 const notice = byId('notice');
-const format = new Intl.NumberFormat('es-ES', { minimumIntegerDigits: 1 });
-const number = (n: number) => n >= 1000 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : format.format(n);
+const format = new Intl.NumberFormat('en-US');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let board: Board | null = null;
 let drawn = 0;
 let animating = false;
 let animationId = 0;
 try { board = parseBoard(localStorage.getItem(STORE_KEY)); }
-catch { inform('Este navegador no permite guardar el tablero.'); }
+catch { inform('This browser does not allow the board to be saved.'); }
 
 const cells = Array.from({ length: TOTAL }, () => {
   const cell = document.createElement('span');
@@ -37,7 +37,7 @@ function persist(value: Board | null) {
     if (value) localStorage.setItem(STORE_KEY, JSON.stringify(value));
     else localStorage.removeItem(STORE_KEY);
     inform('');
-  } catch { inform('No se pudo guardar el cambio en este navegador.'); }
+  } catch { inform('Could not save your changes in this browser.'); }
 }
 function draw(count: number) {
   while (drawn < count) {
@@ -54,9 +54,9 @@ function draw(count: number) {
   while (drawn > count) cells[--drawn]?.classList.remove('filled');
 }
 function report(n: number) {
-  const label = number(n) + (n === 1 ? ' semana' : ' semanas');
-  if (count.textContent !== label) count.textContent = label;
-  grid.setAttribute('aria-label', number(n) + ' de ' + number(TOTAL) + ' semanas vividas');
+  const label = format.format(n);
+  if (countValue.textContent !== label) countValue.textContent = label;
+  grid.setAttribute('aria-label', label + ' of ' + format.format(TOTAL) + ' weeks lived');
 }
 function refresh() {
   form.hidden = !!board;
