@@ -1,10 +1,9 @@
-import { TOTAL, STORE_KEY, localDate, validDate, validAge, weeksForBasis, parseBoard, fillDuration, type Basis, type Board } from './model.js';
+import { TOTAL, STORE_KEY, localDate, validDate, weeksForBasis, parseBoard, fillDuration, type Board } from './model.js';
 import { pencilSignature } from './pencil.js';
 
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const form = byId<HTMLFormElement>('setup');
 const birth = byId<HTMLInputElement>('birth');
-const age = byId<HTMLInputElement>('age');
 const summary = byId('board-summary');
 const countValue = byId('count-value');
 const grid = byId('grid');
@@ -80,22 +79,12 @@ function animateFill(count: number) {
   };
   animationId = requestAnimationFrame(step);
 }
-function selectedMode() {
-  return new FormData(form).get('mode') === 'age' ? 'age' : 'birth';
-}
-form.addEventListener('change', () => {
-  const useAge = selectedMode() === 'age';
-  byId('birth-wrap').hidden = useAge;
-  byId('age-wrap').hidden = !useAge;
-  birth.disabled = useAge; birth.required = !useAge;
-  age.disabled = !useAge; age.required = useAge;
-});
 form.addEventListener('submit', event => {
   event.preventDefault();
   const now = localDate();
-  const basis: Basis = selectedMode() === 'birth'
-    ? { kind: 'birth', date: birth.value } : { kind: 'age', years: age.valueAsNumber, on: now };
-  if (basis.kind === 'birth' ? !validDate(basis.date) || basis.date > now : !validAge(basis.years)) return;
+  const date = birth.value;
+  if (!validDate(date) || date > now) return;
+  const basis = { kind: 'birth', date } as const;
   const weeks = weeksForBasis(basis, now);
   board = { version: 1, basis, marked: weeks };
   persist(board);
@@ -106,7 +95,6 @@ reset.addEventListener('click', () => {
   cancelAnimationFrame(animationId);
   animating = false; board = null;
   persist(null); form.reset();
-  form.dispatchEvent(new Event('change'));
   refresh(); birth.focus();
 });
 document.addEventListener('visibilitychange', () => {

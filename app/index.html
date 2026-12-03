@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f1eee5">
   <meta name="description" content="A personal board for reflecting on the time you have lived.">
   <title>Four Thousand Weeks</title>
-  <link rel="stylesheet" href="./style.css?v=12">
-  <script type="module" src="./main.js?v=12"></script>
+  <link rel="stylesheet" href="./style.css?v=13">
+  <script type="module" src="./main.js?v=13"></script>
 </head>
 <body>
   <main class="sheet">
@@ -25,14 +25,8 @@
 
     <div class="setup">
       <form id="setup" aria-label="Set up your board">
-        <fieldset class="modes">
-          <legend class="sr">Starting point</legend>
-          <label><input type="radio" name="mode" value="birth" checked> Date of birth</label>
-          <label><input type="radio" name="mode" value="age"> Approximate age</label>
-        </fieldset>
         <div class="formline">
-          <label id="birth-wrap" class="field"><span class="sr">Date of birth</span><input id="birth" type="date" min="0001-01-01" required></label>
-          <label id="age-wrap" class="field" hidden><span class="sr">Age in years</span><input id="age" type="number" placeholder="Years" inputmode="numeric" min="0" max="130" disabled></label>
+          <label class="field"><span>Date of birth</span><input id="birth" type="date" min="0001-01-01" required></label>
           <button type="submit">Show board</button>
         </div>
       </form>
