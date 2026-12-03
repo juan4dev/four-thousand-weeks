@@ -1,39 +1,39 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1eee5">
-  <meta name="description" content="Un tablero personal para mirar el tiempo que ya ha pasado.">
-  <title>Cuatro mil semanas</title>
+  <meta name="description" content="A personal board for reflecting on the time you have lived.">
+  <title>Four Thousand Weeks</title>
   <link rel="stylesheet" href="./style.css?v=10">
-  <script type="module" src="./main.js?v=10"></script>
+  <script type="module" src="./main.js?v=11"></script>
 </head>
 <body>
   <main class="sheet">
     <header class="board-header">
-      <h1 class="board-heading">Cuatro mil semanas</h1>
-      <p id="count" aria-live="polite" hidden></p>
+      <h1 class="board-heading">Four Thousand Weeks</h1>
+      <p id="count" aria-live="polite" aria-atomic="true" hidden><span class="sr">Weeks lived: </span><span id="count-value"></span></p>
     </header>
 
     <div class="setup">
-      <form id="setup" aria-label="Configurar tablero">
+      <form id="setup" aria-label="Set up your board">
         <fieldset class="modes">
-          <legend class="sr">Cómo empezar</legend>
-          <label><input type="radio" name="mode" value="birth" checked> Fecha de nacimiento</label>
-          <label><input type="radio" name="mode" value="age"> Edad aproximada</label>
+          <legend class="sr">Starting point</legend>
+          <label><input type="radio" name="mode" value="birth" checked> Date of birth</label>
+          <label><input type="radio" name="mode" value="age"> Approximate age</label>
         </fieldset>
         <div class="formline">
-          <label id="birth-wrap" class="field"><span class="sr">Fecha de nacimiento</span><input id="birth" type="date" min="0001-01-01" required></label>
-          <label id="age-wrap" class="field" hidden><span class="sr">Edad en años</span><input id="age" type="number" placeholder="Años" inputmode="numeric" min="0" max="130" disabled></label>
-          <button type="submit">Ver tablero</button>
+          <label id="birth-wrap" class="field"><span class="sr">Date of birth</span><input id="birth" type="date" min="0001-01-01" required></label>
+          <label id="age-wrap" class="field" hidden><span class="sr">Age in years</span><input id="age" type="number" placeholder="Years" inputmode="numeric" min="0" max="130" disabled></label>
+          <button type="submit">Show board</button>
         </div>
       </form>
       <p id="notice" role="status" hidden></p>
     </div>
 
     <section class="board-section" aria-labelledby="board-title">
-      <h2 id="board-title" class="sr" tabindex="-1">Tu tablero</h2>
+      <h2 id="board-title" class="sr" tabindex="-1">Your board</h2>
       <div class="board-map">
         <div class="column-scale" aria-hidden="true">
           <span style="--step: 10">10</span>
@@ -52,22 +52,22 @@
           <span style="--step: 70">70</span>
           <span style="--step: 80">80</span>
         </div>
-        <div id="grid" class="grid" role="img" aria-label="Tablero de 4.000 semanas"></div>
+        <div id="grid" class="grid" role="img" aria-label="4,000-week board"></div>
       </div>
     </section>
 
     <footer id="board-footer" hidden>
-      <button id="reset" class="quiet" type="button">Reiniciar</button>
+      <button id="reset" class="quiet" type="button">Reset</button>
     </footer>
   </main>
 
   <dialog id="reset-dialog" aria-labelledby="reset-title">
     <form method="dialog">
-      <h2 id="reset-title">¿Reiniciar el tablero?</h2>
-      <p>Se borrará la fecha o edad guardada en este navegador.</p>
-      <div class="buttons"><button value="cancel" class="quiet" autofocus>Cancelar</button><button value="reset">Reiniciar</button></div>
+      <h2 id="reset-title">Reset the board?</h2>
+      <p>This removes the birth date or age saved in this browser.</p>
+      <div class="buttons"><button value="cancel" class="quiet" autofocus>Cancel</button><button value="reset">Reset</button></div>
     </form>
   </dialog>
-  <noscript>Activa JavaScript para usar el tablero.</noscript>
+  <noscript>Enable JavaScript to use the board.</noscript>
 </body>
 </html>
