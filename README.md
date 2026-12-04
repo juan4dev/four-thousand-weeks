@@ -1,10 +1,16 @@
-# Cuatro mil semanas
+# Four Thousand Weeks
 
-Un tablero personal, pensado primero para el móvil. Una casilla por semana, sin rachas ni cuenta atrás.
+[![Build and deploy](https://github.com/juan4dev/four-thousand-weeks/actions/workflows/pages.yml/badge.svg?branch=main&event=push)](https://github.com/juan4dev/four-thousand-weeks/actions/workflows/pages.yml?query=branch%3Amain+event%3Apush)
 
-## Desarrollo
+A personal board for reflecting on the time you've lived. Enter your date of birth and watch one square fill for each completed week. No countdowns, streaks, or accounts. Your board stays in your browser.
 
-Requiere Node.js 24.
+**[Open the board](https://juan4dev.github.io/four-thousand-weeks/)**
+
+Inspired by *Four Thousand Weeks* by Oliver Burkeman and a wooden week-by-week board. This is an independent project.
+
+## Run locally
+
+Requires Node.js 24 and Python 3 for the local server.
 
 ```sh
 npm ci
@@ -12,19 +18,12 @@ npm test
 python3 -m http.server 8000 --directory dist
 ```
 
-Para compilar sin ejecutar las pruebas: `npm run build`.
+Open [localhost:8000](http://localhost:8000). Use `npm run build` to build without running the tests.
 
-## Cómo funciona
+## Maintenance
 
-- Introduce tu fecha de nacimiento para ver las semanas completas vividas. Los tableros antiguos creados con una edad aproximada siguen funcionando.
-- Solo el primer relleno se anima. Cinco segundos equivalen al tablero completo; la animación respeta la preferencia de movimiento reducido.
-- El tablero se pone al día automáticamente a partir de la fecha o edad guardada. «Reiniciar» permite volver a configurarlo.
-- El estado se guarda en el navegador. No hay cuentas, analítica ni peticiones de red para guardar el tablero.
+GitHub Actions tests pull requests and publishes `main` to GitHub Pages. Dependabot proposes updates; only verified TypeScript patches are eligible for automatic merging. See the [workflows](.github/workflows) for details.
 
-## Publicación y mantenimiento
+## License
 
-Los pull requests ejecutan las pruebas y compilan la aplicación. La rama `main` publica el resultado probado si GitHub Pages tiene seleccionado **Settings → Pages → Source → GitHub Actions**. El repositorio conserva el historial del prototipo anterior. Dependabot abre propuestas semanales agrupadas para npm y GitHub Actions. Las actualizaciones se verifican antes de integrar; las mayores requieren revisión.
-
-Dependabot revisa npm los lunes a las 09:00 y GitHub Actions a las 09:15 (hora peninsular). Los miércoles a las 10:17, **Merge verified npm patches** integra como máximo un parche de TypeScript de Dependabot, solo si modifica los archivos npm esperados, pasó las pruebas y parte del último commit de `main`. No fuerza la rama ni ejecuta código de la propuesta con permisos de escritura. Después solicita el despliegue de Pages. Los cambios menores, mayores y las actualizaciones de GitHub Actions se revisan a mano.
-
-Para consultar qué se integraría sin modificar el repositorio, ejecuta el workflow manualmente con **apply** desmarcado. Si se protege `main`, el workflow no integra cambios: quedan sujetos a las reglas de la rama.
+[MIT](LICENSE)
