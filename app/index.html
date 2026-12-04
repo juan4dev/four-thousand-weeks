@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f1eee5">
   <meta name="description" content="A personal board for reflecting on the time you have lived.">
   <title>Four Thousand Weeks</title>
-  <link rel="stylesheet" href="./style.css?v=13">
+  <link rel="stylesheet" href="./style.css?v=14">
   <script type="module" src="./main.js?v=13"></script>
 </head>
 <body>
@@ -27,7 +27,12 @@
       <form id="setup" aria-label="Set up your board">
         <div class="formline">
           <label class="field"><span>Date of birth</span><input id="birth" type="date" min="0001-01-01" required></label>
-          <button type="submit">Show board</button>
+          <button class="show-board" type="submit">
+            Show board
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12h15m-6-6 6 6-6 6"/>
+            </svg>
+          </button>
         </div>
       </form>
       <p id="notice" role="status" hidden></p>
