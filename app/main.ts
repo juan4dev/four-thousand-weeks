@@ -55,7 +55,11 @@ function report(n: number) {
   if (countValue.textContent !== label) countValue.textContent = label;
   grid.setAttribute('aria-label', label + ' of ' + format.format(TOTAL) + ' weeks lived');
 }
+function syncBirthCaption() {
+  birth.toggleAttribute('data-filled', Boolean(birth.value));
+}
 function refresh() {
+  syncBirthCaption();
   form.hidden = !!board;
   summary.hidden = !board;
   birth.max = localDate();
@@ -79,6 +83,7 @@ function animateFill(count: number) {
   };
   animationId = requestAnimationFrame(step);
 }
+birth.addEventListener('input', syncBirthCaption);
 form.addEventListener('submit', event => {
   event.preventDefault();
   const now = localDate();

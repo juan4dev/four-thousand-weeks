@@ -18,16 +18,19 @@ h2 { font: 500 1.28rem/1.25 Georgia, serif; margin: 0; }
 .setup { padding: 0 0 .85rem; }
 .setup:has(form[hidden]):has(#notice[hidden]) { display: none; }
 .formline { display: flex; flex-wrap: wrap; align-items: end; gap: .35rem .75rem; }
-.field { display: grid; gap: .15rem; min-width: 0; max-width: 18rem; flex: 1 1 8rem; color: var(--muted); }
-.field span { font-size: .83rem; }
-.field input { width: 100%; min-width: 0; padding: .45rem .15rem; border: 0; border-block-end: 1px solid #8b8473; background: transparent; min-height: 2.75rem; border-radius: 0; color: var(--text); font: inherit; }
+.field { position: relative; display: grid; min-width: 0; max-width: 18rem; flex: 1 1 8rem; color: var(--muted); }
+.field-label { position: absolute; inset: 0 auto 0 .15rem; display: flex; align-items: center; gap: .4rem; pointer-events: none; }
+.field input { width: 100%; min-width: 0; padding: .45rem .15rem .45rem 1.65rem; border: 0; border-block-end: 1px solid #8b8473; background: transparent; min-height: 2.75rem; border-radius: 0; color: var(--text); font: inherit; }
+.field input:not(:focus):not([data-filled]) { color: transparent; }
+.field input:not(:focus):not([data-filled])::-webkit-datetime-edit { opacity: 0; }
+.field:has(input:focus, input[data-filled]) .field-caption { opacity: 0; }
 button { min-height: 2.75rem; border: 0; border-radius: .2rem; background: transparent; color: var(--ink); font: 600 .85rem system-ui, sans-serif; cursor: pointer; }
 button:hover, button:focus-visible { background: var(--desk); }
-.show-board { display: inline-flex; align-items: center; gap: .35rem; padding: .5rem .35rem; white-space: nowrap; }
+.icon-button { display: grid; place-items: center; inline-size: 2.75rem; padding: 0; }
 :focus-visible { outline: 2px solid #576d43; outline-offset: 3px; }
 .board-section { padding-top: .15rem; }
 .board-summary { display: flex; align-items: center; gap: .2rem; margin-inline-start: auto; }
-.reset-button { display: grid; place-items: center; inline-size: 2.75rem; padding: 0; color: var(--muted); }
+.reset-button { color: var(--muted); }
 .reset-button:hover, .reset-button:focus-visible { color: var(--ink); }
 #count { font: .81rem/1.4 ui-monospace, monospace; color: var(--muted); margin: 0; white-space: nowrap; }
 .board-map {
