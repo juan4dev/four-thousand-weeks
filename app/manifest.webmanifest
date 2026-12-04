@@ -1,0 +1,26 @@
+{
+  "id": "/four-thousand-weeks/",
+  "name": "Four Thousand Weeks",
+  "short_name": "4,000 Weeks",
+  "description": "A personal board for reflecting on the time you have lived.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f1eee5",
+  "background_color": "#f1eee5",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
