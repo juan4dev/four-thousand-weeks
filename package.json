@@ -8,5 +8,5 @@
     "build": "node build.mjs",
     "test": "npm run build && node --test tests/*.test.mjs"
   },
-  "devDependencies": { "typescript": "~6.0.3" }
+  "devDependencies": { "typescript": "~7.0.2" }
 }
