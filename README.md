@@ -16,7 +16,7 @@ Para compilar sin ejecutar las pruebas: `npm run build`.
 
 ## Cómo funciona
 
-- Se puede partir de una fecha de nacimiento o una edad aproximada. «Ver tablero» guarda esa configuración y muestra las semanas completas vividas.
+- Introduce tu fecha de nacimiento para ver las semanas completas vividas. Los tableros antiguos creados con una edad aproximada siguen funcionando.
 - Solo el primer relleno se anima. Cinco segundos equivalen al tablero completo; la animación respeta la preferencia de movimiento reducido.
 - El tablero se pone al día automáticamente a partir de la fecha o edad guardada. «Reiniciar» permite volver a configurarlo.
 - El estado se guarda en el navegador. No hay cuentas, analítica ni peticiones de red para guardar el tablero.

@@ -17,9 +17,6 @@ body { margin: 0 }
   .board-header { grid-template-areas: "title controls"; grid-template-columns: minmax(0, 1fr) 16rem; }
 }
 .board-heading { grid-area: title; margin: 0; font: 400 clamp(1.35rem, 3.5vw, 2rem)/1.2 Georgia, serif; letter-spacing: -.025em; }
-.edition { margin: 0 0 .75rem; color: var(--muted); font: 700 .67rem/1.5 system-ui, sans-serif; letter-spacing: .22em; }
-.privacy h1 { margin: 0; font: 400 clamp(2.7rem, 10vw, 5.9rem)/.93 Georgia, serif; letter-spacing: -.075em; }
-.privacy h1 span { color: var(--ink); }
 .field { position: relative; display: grid; min-width: 0; flex: 1; color: var(--muted); }
 .field-label { position: absolute; inset: 0 auto 0 .15rem; display: flex; align-items: center; gap: .4rem; pointer-events: none; }
 .field input { width: 100%; min-width: 0; padding: .45rem .15rem .45rem 1.65rem; border: 0; border-block-end: 1px solid #8b8473; background: transparent; min-height: 2.75rem; border-radius: 0; color: var(--text); font: inherit; }
@@ -51,9 +48,8 @@ button:hover, button:focus-visible { background: var(--desk); }
 .row-scale { width: 2ch; grid-column: 1; grid-row: 2 / -1; grid-template-rows: subgrid; }
 .row-scale span { grid-row: var(--step); align-self: center; height: 0; display: flex; align-items: center; }
 .grid { grid-column: 2; grid-row: 2 / -1; display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); grid-template-rows: subgrid; gap: var(--gap); }
-.grid span { aspect-ratio: .90; box-shadow: inset 0 0 0 1px var(--cell-outline); border-radius: clamp(1px, .26vw, 2px); }
+.grid span { align-self: end; aspect-ratio: .90; box-shadow: inset 0 0 0 1px var(--cell-outline); border-radius: clamp(1px, .26vw, 2px); }
 .grid span:nth-child(500n + 1):not(:nth-child(-n + 50)) { margin-block-start: var(--band-space); }
-.grid span { align-self: end; }
 .grid .filled {
   --pencil-ink: var(--mark-fill);
   position: relative;
@@ -71,7 +67,5 @@ button:hover, button:focus-visible { background: var(--desk); }
   mask: var(--pencil-strokes) center / 100% 100% no-repeat;
   transform: rotate(var(--pencil-tilt));
 }
-a { color: var(--ink); font-size: .85rem; text-underline-offset: .2em; }
 #notice { grid-column: 1 / -1; color: var(--muted); font-size: .88rem; margin: 0; }
-.privacy p { max-width: 55ch; }
 .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
