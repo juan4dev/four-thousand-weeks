@@ -53,7 +53,9 @@ function draw(count: number) {
 function report(n: number) {
   const label = format.format(n);
   if (countValue.textContent !== label) countValue.textContent = label;
-  grid.setAttribute('aria-label', label + ' of ' + format.format(TOTAL) + ' weeks lived');
+  grid.setAttribute('aria-label', n > TOTAL
+    ? label + ' weeks lived; all ' + format.format(TOTAL) + ' squares filled'
+    : label + ' of ' + format.format(TOTAL) + ' weeks lived');
 }
 function syncBirthCaption() {
   birth.toggleAttribute('data-filled', Boolean(birth.value));
@@ -64,7 +66,7 @@ function refresh() {
   summary.hidden = !board;
   birth.max = localDate();
   const shown = board ? weeksForBasis(board.basis) : 0;
-  if (!animating) draw(shown);
+  if (!animating) draw(Math.min(shown, TOTAL));
   report(shown);
 }
 function animateFill(count: number) {
@@ -90,7 +92,7 @@ form.addEventListener('submit', event => {
   const date = birth.value;
   if (!validDate(date) || date > now) return;
   const basis = { kind: 'birth', date } as const;
-  const weeks = weeksForBasis(basis, now);
+  const weeks = Math.min(weeksForBasis(basis, now), TOTAL);
   board = { version: 1, basis, marked: weeks };
   persist(board);
   animateFill(weeks);
@@ -109,3 +111,7 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('focus', refresh);
 setInterval(refresh, 60_000);
 refresh();
+
+if ('serviceWorker' in navigator) {
+  void navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
