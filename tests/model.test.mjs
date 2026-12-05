@@ -14,8 +14,13 @@ test('an approximate age advances after another complete week', () => {
   const n = weeksForBasis(basis, '2026-12-02');
   assert.equal(n, 1565);
   assert.equal(weeksForBasis(basis, '2026-12-09'), n + 1);
-  assert.equal(weeksForBasis({ ...basis, years: 100 }, '2026-12-02'), 4000);
 });
+test('the week count can exceed the 4,000-square board', () => {
+  const basis = { kind: 'birth', date: '1946-12-05' };
+  assert.equal(weeksForBasis(basis, '2026-12-05'), 4174);
+  assert.equal(weeksForBasis(basis, '2026-12-12'), 4175);
+});
+
 test('the existing saved board can be reused to derive current weeks', () => {
   const board = { version: 1, basis: { kind: 'birth', date: '2000-01-01' }, marked: 1275 };
   const restored = parseBoard(JSON.stringify(board));

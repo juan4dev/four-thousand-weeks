@@ -22,7 +22,7 @@ export function weeksForBasis(basis: Basis, today = localDate()): number {
   const ageDays = basis.kind === 'birth'
     ? day(today) - day(basis.date)
     : Math.round(basis.years * 365.2425) + Math.max(0, day(today) - day(basis.on));
-  return Number.isFinite(ageDays) ? Math.min(TOTAL, Math.max(0, Math.floor(ageDays / 7))) : 0;
+  return Number.isFinite(ageDays) ? Math.max(0, Math.floor(ageDays / 7)) : 0;
 }
 export function parseBoard(raw: string | null): Board | null {
   if (!raw) return null;

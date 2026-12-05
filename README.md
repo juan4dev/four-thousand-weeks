@@ -5,7 +5,7 @@
 A personal board for reflecting on the time you've lived. Enter your date of birth and watch one square fill for each completed week. No countdowns, streaks, or accounts. Your board stays in your browser.
 
 **[Open the board](https://juan4dev.github.io/four-thousand-weeks/)**
-Install it from your browser menu to open it as an app. On iPhone or iPad, use Safari's Share → Add to Home Screen. An internet connection is required.
+Install it from your browser menu to open it as an app. On iPhone or iPad, use Safari's Share → Add to Home Screen. After the first successful online load, the board can also open offline.
 
 Inspired by *Four Thousand Weeks* by Oliver Burkeman and a wooden week-by-week board. This is an independent project.
 
