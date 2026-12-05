@@ -22,7 +22,7 @@ concurrency: dependency-patches
 
 jobs:
   maintain:
-    if: github.repository == 'juan4dev/four-thousand-weeks' && github.ref == 'refs/heads/main'
+    if: github.repository_id == '532313276' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

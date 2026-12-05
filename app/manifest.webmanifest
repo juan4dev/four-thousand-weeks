@@ -1,8 +1,8 @@
 {
   "id": "/four-thousand-weeks/",
-  "name": "Four Thousand Weeks",
-  "short_name": "4,000 Weeks",
-  "description": "A personal board for reflecting on the time you have lived.",
+  "name": "4000 Marks",
+  "short_name": "4000 Marks",
+  "description": "One pencil-marked square for every week you’ve lived.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
